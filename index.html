@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>1º Edificações Vespertino · 2026</title>
+<style>
+  @font-face { font-family:'Caveat'; font-weight:400; src:url('assets/caveat-latin-400-normal.woff2') format('woff2'); font-display:swap; }
+  @font-face { font-family:'Caveat'; font-weight:600; src:url('assets/caveat-latin-600-normal.woff2') format('woff2'); font-display:swap; }
+  :root { --bg:#faf7f2; --ink:#1f1b16; --muted:#6b6258; --card:#ffffff; --line:#e7e0d5; --accent:#8c1c13; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,'Times New Roman',serif; line-height:1.75; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+  .hero { position:relative; min-height:380px; display:flex; align-items:center; justify-content:center; text-align:center; color:#fff; background:#222 center/cover no-repeat; }
+  .hero::before { content:''; position:absolute; inset:0; background:rgba(10,10,10,.58); }
+  .hero > div { position:relative; padding:40px 20px; }
+  .hero small { display:block; letter-spacing:.08em; font-size:13px; margin-bottom:10px; opacity:.9; }
+  .hero h1 { font-size:clamp(30px,6vw,52px); margin:0 0 8px; font-weight:700; }
+  .hero p { margin:0; font-size:18px; opacity:.95; }
+  main { max-width:720px; margin:0 auto; padding:32px 20px 56px; }
+  .carta { background:#fffdf6; border:1px solid #eadfc4; border-radius:6px; padding:30px 28px 26px; margin:0 0 8px; transform:rotate(-.4deg);
+           background-image:repeating-linear-gradient(transparent,transparent 35px,#efe6cf 36px); font-family:'Caveat','Segoe Script','Bradley Hand',cursive; color:#2b2a4a; }
+  .carta .local { text-align:right; font-size:20px; color:#6b6258; margin:0 0 14px; line-height:36px; }
+  .carta p { font-size:25px; line-height:36px; margin:0 0 36px; }
+  .carta .ola { font-weight:600; font-size:28px; }
+  .carta .sign { font-size:30px; font-weight:600; margin:0; text-align:right; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:28px 0; }
+  .card h2 { font-size:15px; margin:0 0 12px; font-weight:600; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+  .music iframe { width:100%; aspect-ratio:16/9; border:0; border-radius:10px; }
+  .music .name { font-size:17px; margin:0; } .music .sub { margin:2px 0 12px; color:var(--muted); font-size:14px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .gallery img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; }
+  .btn { display:block; text-align:center; text-decoration:none; background:var(--accent); color:#fff; padding:14px 18px; border-radius:12px; font-size:16px; font-weight:600; margin:10px 0; }
+  .btn:hover { filter:brightness(1.1); }
+  .aviso { background:#fff6e0; border-color:#f0d99a; }
+  .aviso h2 { color:#7a5a00; }
+  .aviso p { margin:0; font-size:16px; }
+  footer { text-align:center; color:var(--muted); font-size:14px; padding:24px 20px 40px; border-top:1px solid var(--line); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div>
+    <small class="sans" id="kicker"></small>
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+  </div>
+</header>
+
+<main>
+  <section class="carta" id="mensagem"></section>
+
+  <section class="card music hidden" id="musica">
+    <h2 class="sans">Para ouvir</h2>
+    <p class="name sans" id="musicName"></p>
+    <p class="sub sans" id="musicArtist"></p>
+    <iframe id="player" title="Música" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </section>
+
+  <section class="card hidden" id="galeriaBox">
+    <h2 class="sans">Alguns momentos</h2>
+    <div class="gallery" id="galeria"></div>
+  </section>
+
+  <section class="card hidden" id="albunsBox">
+    <h2 class="sans">Álbuns completos</h2>
+    <div id="albuns"></div>
+  </section>
+
+  <section class="card hidden" id="cadastroBox">
+    <h2 class="sans">Quer receber este link no seu e-mail pessoal?</h2>
+    <p id="cadastroTexto" style="margin:0 0 6px;font-size:16px;"></p>
+    <a class="btn sans" id="cadastroBtn" target="_blank" rel="noopener"></a>
+  </section>
+
+  <section class="card aviso">
+    <h2 class="sans">Guarde isto com você</h2>
+    <p id="aviso"></p>
+  </section>
+</main>
+
+<footer class="sans" id="footer"></footer>
+
+<script>
+/* ===== CONFIGURAÇÃO: edite só este bloco ===== */
+const CONFIG = {
+  kicker: "IFPB CATOLÉ DO ROCHA · 2026",
+  title: "1º Edificações Vespertino",
+  subtitle: "Uma carta chegou do passado",
+  mensagem: [
+    "Em dezembro de 2026, vocês escreveram uma carta para o próprio futuro. Dois anos depois, ela chegou até vocês.",
+    "Este cantinho guarda um pouco de como foi aquele ano. Espero que ele traga um sorriso, e quem sabe uma saudade boa.",
+    "Foi uma honra fazer parte do primeiro ano de cada um. Torço muito por vocês."
+  ],
+  local: "Catolé do Rocha, novembro de 2028",
+  saudacao: "Queridos alunos,",
+  assinatura: "Com carinho, Prof. Jacó",
+  hero: "assets/banner.jpg",
+  musica: { id: "", titulo: "Tempo Perdido", artista: "Legião Urbana" },
+  albuns: [
+    { nome: "Ver o álbum EntreLinguagens", url: "https://photos.app.goo.gl/1vFexgHVnBegEkhG7" }
+  ],
+  galeria: [],
+  cadastro: {
+    url: "",
+    texto: "Deixe o seu e-mail pessoal (o Gmail do dia a dia) e eu te envio este link de novo, para você nunca perder. O e-mail é opcional e só será usado para isso.",
+    botao: "Deixar meu e-mail pessoal"
+  },
+  aviso: "O seu e-mail do IFPB é temporário e pode deixar de existir depois que você se formar. Para não perder a sua carta nem este link, encaminhe o e-mail que você recebeu para o seu e-mail pessoal (o Gmail do dia a dia) e baixe o anexo.",
+  rodape: "Feito com carinho pelo Prof. Jacó"
+};
+/* ============================================= */
+
+const $ = id => document.getElementById(id);
+$('kicker').textContent = CONFIG.kicker;
+$('title').textContent = CONFIG.title;
+$('subtitle').textContent = CONFIG.subtitle;
+$('hero').style.backgroundImage = "url('" + CONFIG.hero + "')";
+document.title = CONFIG.title;
+
+const msg = $('mensagem');
+const loc = document.createElement('p'); loc.className = 'local'; loc.textContent = CONFIG.local; msg.appendChild(loc);
+const ola = document.createElement('p'); ola.className = 'ola'; ola.textContent = CONFIG.saudacao; msg.appendChild(ola);
+CONFIG.mensagem.forEach(t => { const p = document.createElement('p'); p.textContent = t; msg.appendChild(p); });
+const s = document.createElement('p'); s.className = 'sign'; s.textContent = CONFIG.assinatura; msg.appendChild(s);
+
+if (CONFIG.musica.id) {
+  $('musica').classList.remove('hidden');
+  $('musicName').textContent = CONFIG.musica.titulo;
+  $('musicArtist').textContent = CONFIG.musica.artista;
+  $('player').src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(CONFIG.musica.id);
+}
+
+if (CONFIG.galeria.length) {
+  $('galeriaBox').classList.remove('hidden');
+  CONFIG.galeria.forEach(src => { const i = document.createElement('img'); i.src = src; i.alt = 'Foto da turma'; i.loading = 'lazy'; $('galeria').appendChild(i); });
+}
+
+if (CONFIG.albuns.length) {
+  $('albunsBox').classList.remove('hidden');
+  CONFIG.albuns.forEach(a => { const l = document.createElement('a'); l.className = 'btn sans'; l.href = a.url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = a.nome; $('albuns').appendChild(l); });
+}
+
+if (CONFIG.cadastro.url) {
+  $('cadastroBox').classList.remove('hidden');
+  $('cadastroTexto').textContent = CONFIG.cadastro.texto;
+  $('cadastroBtn').textContent = CONFIG.cadastro.botao;
+  $('cadastroBtn').href = CONFIG.cadastro.url;
+}
+$('aviso').textContent = CONFIG.aviso;
+$('footer').textContent = CONFIG.rodape;
+</script>
+</body>
+</html>
